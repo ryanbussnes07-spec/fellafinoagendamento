@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /ocupados/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['data','barbeiro','hora','expireAt']);
+      allow update, delete: if false;
+    }
+    match /pedidos/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['data','barbeiro','hora','servico','cliente','telefone','expireAt']);
+      allow read, update, delete: if false;
+    }
+  }
+}
